@@ -67,7 +67,21 @@ if (gbForm && gbList) {
   });
 }
 
-// Twinkling Starfield in Hero
+// Interactive 3D Parallax on Hero Stage (Text + Pop-out Photo)
+const heroStage = document.getElementById('heroStage');
+if (heroStage) {
+  const layers = heroStage.querySelectorAll('[data-depth]');
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+    layers.forEach((el) => {
+      const depth = parseFloat(el.getAttribute('data-depth')) || 20;
+      el.style.transform = `translate3d(${x * depth}px, ${y * depth}px, 0)`;
+    });
+  });
+}
+
+// Interactive Neural Network Particle Background in Hero
 const starCanvas = document.getElementById('starCanvas');
 if (starCanvas) {
   const ctx = starCanvas.getContext('2d');
