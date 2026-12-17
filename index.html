@@ -4,17 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sheiren Arnelia | Data Science Portfolio</title>
-  <meta name="description" content="Data Science & Machine Learning portfolio of Sheiren Arnelia — President University student & Digital Skola Data Science Bootcamp alumni." />
+  <meta name="description" content="Interactive 3D Data Science & Machine Learning portfolio of Sheiren Arnelia — President University & Digital Skola." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Navigation -->
+  <!-- 3D Interactive Neural Network Background -->
+  <canvas id="bg3d"></canvas>
+
+  <!-- Navigation (no sheiren.ds text) -->
   <header class="navbar">
     <div class="container nav-container">
-      <a href="#home" class="logo">sheiren<span>.ds</span></a>
+      <a href="#home" class="logo-mark" aria-label="Home">
+        <span class="cube-icon">◆</span>
+        <span>Sheiren Arnelia</span>
+      </a>
       <button class="menu-toggle" aria-label="Toggle navigation" id="menuToggle">
         <span></span><span></span><span></span>
       </button>
@@ -30,33 +36,58 @@
 
   <!-- Hero Section -->
   <section id="home" class="hero">
-    <div class="hero-bg-glow"></div>
-    <div class="container hero-content">
-      <div class="badge">Aspiring Data Scientist &amp; ML Engineer</div>
-      <h1>Hi, I'm <span class="gradient-text">Sheiren Arnelia</span></h1>
-      <p class="hero-subtitle">
-        Turning raw data into actionable insights and deployable Machine Learning solutions.
-        Combining a strong foundation in <strong>Data Science (Digital Skola)</strong> with
-        <strong>Software &amp; Web Engineering (President University)</strong>.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">Explore Projects</a>
-        <a href="https://github.com/sheirenarnelia" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          GitHub Profile ↗
-        </a>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">Aspiring Data Scientist &amp; ML Engineer</div>
+        <h1>Hi, I'm <span class="gradient-text">Sheiren Arnelia</span></h1>
+        <p class="hero-subtitle">
+          Turning raw data into actionable insights and deployable Machine Learning solutions.
+          Combining <strong>Data Science (Digital Skola)</strong> with
+          <strong>Software &amp; Web Engineering (President University)</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="https://github.com/sheirenarnelia" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            GitHub Profile ↗
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Data Science Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">End-to-End</span>
+            <span class="stat-label">EDA to ML Deployment</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">Full-Stack</span>
+            <span class="stat-label">Flask, Streamlit &amp; Web/Mobile</span>
+          </div>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-num">4+</span>
-          <span class="stat-label">Data Science Projects</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">End-to-End</span>
-          <span class="stat-label">EDA to ML Deployment</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">Full-Stack</span>
-          <span class="stat-label">Flask, Streamlit &amp; Web/Mobile</span>
+
+      <!-- Interactive 3D Floating Card -->
+      <div class="hero-3d-wrap">
+        <div class="hero-3d-card tilt-card" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <pre class="code-snippet"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForest
+
+<span class="cm"># Sheiren's Data Pipeline</span>
+profile = {
+  <span class="str">"major"</span>: <span class="str">"Data Science"</span>,
+  <span class="str">"university"</span>: <span class="str">"President Univ."</span>,
+  <span class="str">"bootcamp"</span>: <span class="str">"Digital Skola"</span>,
+  <span class="str">"focus"</span>: [<span class="str">"ML"</span>, <span class="str">"EDA"</span>, <span class="str">"API"</span>]
+}</code></pre>
+            <div class="floating-pill pill-1">⚡ Python &amp; Scikit-Learn</div>
+            <div class="floating-pill pill-2">🚀 Flask &amp; Streamlit</div>
+          </div>
         </div>
       </div>
     </div>
@@ -86,15 +117,18 @@
             understand how data products integrate into real-world software systems.
           </p>
         </div>
-        <div class="about-card">
-          <h3>Quick Profile</h3>
-          <ul class="profile-list">
-            <li><strong>Location:</strong> Indonesia</li>
-            <li><strong>University:</strong> President University</li>
-            <li><strong>Bootcamp:</strong> Digital Skola (Data Science)</li>
-            <li><strong>Focus:</strong> Machine Learning, EDA, Model Deployment</li>
-            <li><strong>Email:</strong> sheiren.arnelia@student.president.ac.id</li>
-          </ul>
+        <div class="about-card tilt-card" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <h3>Quick Profile</h3>
+            <ul class="profile-list">
+              <li><strong>Location:</strong> Indonesia</li>
+              <li><strong>University:</strong> President University</li>
+              <li><strong>Bootcamp:</strong> Digital Skola (Data Science)</li>
+              <li><strong>Focus:</strong> Machine Learning, EDA, Model Deployment</li>
+              <li><strong>Email:</strong> sheiren.arnelia@student.president.ac.id</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -108,41 +142,37 @@
         <h2>Skills &amp; Tools</h2>
       </div>
       <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon">📊</div>
-          <h3>Data Science &amp; Analytics</h3>
-          <div class="skill-tags">
-            <span>Python</span>
-            <span>Pandas</span>
-            <span>NumPy</span>
-            <span>Scikit-Learn</span>
-            <span>EDA</span>
-            <span>Data Cleaning</span>
-            <span>Matplotlib</span>
-            <span>Seaborn</span>
+        <div class="skill-card tilt-card" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="skill-icon">📊</div>
+            <h3>Data Science &amp; Analytics</h3>
+            <div class="skill-tags">
+              <span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-Learn</span>
+              <span>EDA</span><span>Data Cleaning</span><span>Matplotlib</span><span>Seaborn</span>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-icon">🚀</div>
-          <h3>ML Deployment &amp; APIs</h3>
-          <div class="skill-tags">
-            <span>Flask</span>
-            <span>Streamlit</span>
-            <span>REST API</span>
-            <span>Postman</span>
-            <span>Ngrok</span>
-            <span>Vercel</span>
+        <div class="skill-card tilt-card" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="skill-icon">🚀</div>
+            <h3>ML Deployment &amp; APIs</h3>
+            <div class="skill-tags">
+              <span>Flask</span><span>Streamlit</span><span>REST API</span>
+              <span>Postman</span><span>Ngrok</span><span>Vercel</span>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-icon">💻</div>
-          <h3>Software &amp; Web Dev</h3>
-          <div class="skill-tags">
-            <span>Java</span>
-            <span>Android Studio</span>
-            <span>HTML5 &amp; CSS3</span>
-            <span>JavaScript</span>
-            <span>Git &amp; GitHub</span>
+        <div class="skill-card tilt-card" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="skill-icon">💻</div>
+            <h3>Software &amp; Web Dev</h3>
+            <div class="skill-tags">
+              <span>Java</span><span>Android Studio</span><span>HTML5 &amp; CSS3</span>
+              <span>JavaScript</span><span>Git &amp; GitHub</span>
+            </div>
           </div>
         </div>
       </div>
@@ -157,7 +187,6 @@
         <h2>Featured Projects</h2>
       </div>
 
-      <!-- Filter Buttons -->
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">All Projects</button>
         <button class="filter-btn" data-filter="ds">Data Science &amp; ML</button>
@@ -165,120 +194,132 @@
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1 -->
-        <article class="project-card" data-category="ds">
-          <div class="project-top">
-            <span class="project-badge ds">Data Science &amp; ML</span>
-            <span class="project-year">Digital Skola</span>
-          </div>
-          <h3>HR Promotion Prediction API</h3>
-          <p>
-            End-to-end Machine Learning deployment project. Built a classification model to predict
-            employee promotions, exposed via a Flask REST API, tested with Postman, and deployed
-            with Streamlit &amp; Vercel.
-          </p>
-          <div class="project-tech">
-            <span>Python</span><span>Flask</span><span>Streamlit</span><span>Vercel</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/sheirenarnelia/hr-promotion-api" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-card" data-category="ds">
-          <div class="project-top">
-            <span class="project-badge ds">Data Science &amp; ML</span>
-            <span class="project-year">Digital Skola</span>
-          </div>
-          <h3>Maestro Project: House Price Prediction</h3>
-          <p>
-            Predictive regression modeling on housing datasets. Performed thorough exploratory data
-            analysis, feature engineering, outlier handling, and model evaluation to predict
-            property prices accurately.
-          </p>
-          <div class="project-tech">
-            <span>Python</span><span>Scikit-Learn</span><span>Regression</span><span>EDA</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/sheirenarnelia/digital-skola-ds-projects" target="_blank" rel="noopener noreferrer">View Notebook ↗</a>
+        <article class="project-card tilt-card" data-category="ds" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="project-top">
+              <span class="project-badge ds">Data Science &amp; ML</span>
+              <span class="project-year">Digital Skola</span>
+            </div>
+            <h3>HR Promotion Prediction API</h3>
+            <p>
+              End-to-end Machine Learning deployment project. Built a classification model to predict
+              employee promotions, exposed via a Flask REST API, tested with Postman, and deployed
+              with Streamlit &amp; Vercel.
+            </p>
+            <div class="project-tech">
+              <span>Python</span><span>Flask</span><span>Streamlit</span><span>Vercel</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/sheirenarnelia/hr-promotion-api" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            </div>
           </div>
         </article>
 
-        <!-- Project 3 -->
-        <article class="project-card" data-category="ds">
-          <div class="project-top">
-            <span class="project-badge ds">Data Science &amp; ML</span>
-            <span class="project-year">Digital Skola</span>
-          </div>
-          <h3>Wrangler Project: Used Car Analysis</h3>
-          <p>
-            Comprehensive data wrangling and pricing analysis on used car listings. Cleaned messy
-            real-world attributes, engineered domain features, and visualized key market pricing
-            drivers.
-          </p>
-          <div class="project-tech">
-            <span>Python</span><span>Pandas</span><span>Data Wrangling</span><span>Visualization</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/sheirenarnelia/digital-skola-ds-projects" target="_blank" rel="noopener noreferrer">View Notebook ↗</a>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="project-card" data-category="ds">
-          <div class="project-top">
-            <span class="project-badge ds">Data Science &amp; ML</span>
-            <span class="project-year">Digital Skola</span>
-          </div>
-          <h3>Conqueror Project I</h3>
-          <p>
-            Sandbox Data Science project applying statistical analysis, data preprocessing, and
-            structured problem-solving workflows on real-world datasets.
-          </p>
-          <div class="project-tech">
-            <span>Python</span><span>Statistics</span><span>Preprocessing</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/sheirenarnelia/digital-skola-ds-projects" target="_blank" rel="noopener noreferrer">View Notebook ↗</a>
+        <article class="project-card tilt-card" data-category="ds" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="project-top">
+              <span class="project-badge ds">Data Science &amp; ML</span>
+              <span class="project-year">Digital Skola</span>
+            </div>
+            <h3>Maestro Project: House Price Prediction</h3>
+            <p>
+              Predictive regression modeling on housing datasets. Performed thorough exploratory data
+              analysis, feature engineering, outlier handling, and model evaluation to predict
+              property prices accurately.
+            </p>
+            <div class="project-tech">
+              <span>Python</span><span>Scikit-Learn</span><span>Regression</span><span>EDA</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/sheirenarnelia/digital-skola-ds-projects" target="_blank" rel="noopener noreferrer">View Notebook ↗</a>
+            </div>
           </div>
         </article>
 
-        <!-- Project 5 -->
-        <article class="project-card" data-category="dev">
-          <div class="project-top">
-            <span class="project-badge dev">Software &amp; Mobile</span>
-            <span class="project-year">President University</span>
-          </div>
-          <h3>Pondok Bukit Coffee — Android App</h3>
-          <p>
-            Mobile ordering and management application for a coffee shop built in Java for Android,
-            demonstrating object-oriented design and mobile UI workflows.
-          </p>
-          <div class="project-tech">
-            <span>Java</span><span>Android</span><span>OOP</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/sheirenarnelia/pondok-bukit-coffee" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        <article class="project-card tilt-card" data-category="ds" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="project-top">
+              <span class="project-badge ds">Data Science &amp; ML</span>
+              <span class="project-year">Digital Skola</span>
+            </div>
+            <h3>Wrangler Project: Used Car Analysis</h3>
+            <p>
+              Comprehensive data wrangling and pricing analysis on used car listings. Cleaned messy
+              real-world attributes, engineered domain features, and visualized key market pricing
+              drivers.
+            </p>
+            <div class="project-tech">
+              <span>Python</span><span>Pandas</span><span>Data Wrangling</span><span>Visualization</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/sheirenarnelia/digital-skola-ds-projects" target="_blank" rel="noopener noreferrer">View Notebook ↗</a>
+            </div>
           </div>
         </article>
 
-        <!-- Project 6 -->
-        <article class="project-card" data-category="dev">
-          <div class="project-top">
-            <span class="project-badge dev">Web Development</span>
-            <span class="project-year">President University</span>
+        <article class="project-card tilt-card" data-category="ds" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="project-top">
+              <span class="project-badge ds">Data Science &amp; ML</span>
+              <span class="project-year">Digital Skola</span>
+            </div>
+            <h3>Conqueror Project I</h3>
+            <p>
+              Sandbox Data Science project applying statistical analysis, data preprocessing, and
+              structured problem-solving workflows on real-world datasets.
+            </p>
+            <div class="project-tech">
+              <span>Python</span><span>Statistics</span><span>Preprocessing</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/sheirenarnelia/digital-skola-ds-projects" target="_blank" rel="noopener noreferrer">View Notebook ↗</a>
+            </div>
           </div>
-          <h3>ISPM Facility Complaint System</h3>
-          <p>
-            Web-based facility complaint and tracking system designed to streamline issue reporting
-            and resolution management.
-          </p>
-          <div class="project-tech">
-            <span>HTML</span><span>CSS</span><span>Web App</span>
+        </article>
+
+        <article class="project-card tilt-card" data-category="dev" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="project-top">
+              <span class="project-badge dev">Software &amp; Mobile</span>
+              <span class="project-year">President University</span>
+            </div>
+            <h3>Pondok Bukit Coffee — Android App</h3>
+            <p>
+              Mobile ordering and management application for a coffee shop built in Java for Android,
+              demonstrating object-oriented design and mobile UI workflows.
+            </p>
+            <div class="project-tech">
+              <span>Java</span><span>Android</span><span>OOP</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/sheirenarnelia/pondok-bukit-coffee" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            </div>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/sheirenarnelia/ispm-facility-complaint-system" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </article>
+
+        <article class="project-card tilt-card" data-category="dev" data-tilt>
+          <div class="card-glare"></div>
+          <div class="card-3d-inner">
+            <div class="project-top">
+              <span class="project-badge dev">Web Development</span>
+              <span class="project-year">President University</span>
+            </div>
+            <h3>ISPM Facility Complaint System</h3>
+            <p>
+              Web-based facility complaint and tracking system designed to streamline issue reporting
+              and resolution management.
+            </p>
+            <div class="project-tech">
+              <span>HTML</span><span>CSS</span><span>Web App</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/sheirenarnelia/ispm-facility-complaint-system" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            </div>
           </div>
         </article>
       </div>
@@ -329,15 +370,18 @@
         <p>Open to Data Science internships, collaborative projects, and learning opportunities.</p>
       </div>
       <div class="contact-links">
-        <a href="mailto:sheiren.arnelia@student.president.ac.id" class="contact-card">
+        <a href="mailto:sheiren.arnelia@student.president.ac.id" class="contact-card tilt-card" data-tilt>
+          <div class="card-glare"></div>
           <span class="contact-label">Email</span>
           <span class="contact-value">sheiren.arnelia@student.president.ac.id</span>
         </a>
-        <a href="https://github.com/sheirenarnelia" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <a href="https://github.com/sheirenarnelia" target="_blank" rel="noopener noreferrer" class="contact-card tilt-card" data-tilt>
+          <div class="card-glare"></div>
           <span class="contact-label">GitHub</span>
           <span class="contact-value">github.com/sheirenarnelia</span>
         </a>
-        <a href="#" class="contact-card" id="linkedinCard">
+        <a href="#" class="contact-card tilt-card" id="linkedinCard" data-tilt>
+          <div class="card-glare"></div>
           <span class="contact-label">LinkedIn</span>
           <span class="contact-value">Coming Soon (Update Link)</span>
         </a>
@@ -347,7 +391,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 Sheiren Arnelia. Built with precision for Data Science.</p>
+      <p>© 2026 Sheiren Arnelia. Built for Data Science.</p>
     </div>
   </footer>
 
